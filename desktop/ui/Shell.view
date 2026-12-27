@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="键鼠 FPS 灵敏度盲测。通过甩枪、微调和跟枪，比较不同游戏内灵敏度的表现。">
+  <title>SensLab · FPS 灵敏度测试</title>
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./engine.js" defer></script>
+  <script src="./art.js" defer></script>
+  <script src="./arena.js" defer></script>
+  <script src="./reports.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap nav">
+      <button class="brand" data-action="home" aria-label="SensLab 首页"><img src="./assets/mark.svg" alt=""><span>SENS<b>LAB</b></span></button>
+      <nav aria-label="主导航">
+        <button id="homeTab" class="active" data-action="home"><i data-icon="aim"></i>灵敏度测试</button>
+        <button id="historyTab" data-action="history"><i data-icon="history"></i>历史记录</button>
+      </nav>
+      <div class="tools">
+        <button class="help" data-action="guide" title="使用指南"><i data-icon="book"></i><span>使用指南</span></button>
+        <span class="divider"></span>
+        <button class="smallbtn" data-action="sound" id="sound" aria-label="音效"></button>
+        <button class="smallbtn" data-action="prefs" title="偏好设置" aria-label="偏好设置"><i data-icon="settings"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="home">
+      <div class="hero">
+        <div class="eyebrow"><span class="slashes"></span>SENSITIVITY TEST</div>
+        <h1>灵敏度测试</h1>
+        <p id="intro">通过六项瞄准盲测，找到适合你的 FPS 灵敏度。</p>
+        <div class="meta">
+          <span><i data-icon="timer"></i><span id="time"></span></span>
+          <span><i data-icon="layers"></i><span id="groups"></span></span>
+          <span><i data-icon="eyeoff"></i>隐藏灵敏度</span>
+        </div>
+      </div>
+      <div class="columns">
+        <section class="panel setup">
+          <div class="heading">
+            <h2><i data-icon="sliders"></i>测试设置</h2>
+            <button data-action="reset" class="subtle"><i data-icon="reset"></i>重置</button>
+          </div>
+          <form id="setup" novalidate>
+            <div class="fields">
+              <label>目标游戏
+                <span class="control game">
+                  <span id="badge"></span>
+                  <select id="game" aria-label="目标游戏">
+                    <option value="valorant">无畏契约</option>
+                    <option value="cs2">反恐精英 2</option>
+                    <option value="apex">Apex 英雄</option>
+                  </select>
+                  <i data-icon="down"></i>
+                </span>
+              </label>
+              <label>
+                <span class="line">鼠标 DPI<button type="button" class="iconhelp" data-action="dpiHelp" aria-label="了解鼠标 DPI" title="如何确认鼠标 DPI"><i data-icon="info"></i></button></span>
+                <span class="control"><i data-icon="mouse"></i><input id="dpi" type="number" inputmode="numeric" min="100" max="32000" value="1600" aria-label="鼠标 DPI"><span class="suffix">DPI</span></span>
+              </label>
+            </div>
+            <div class="field">
+              <div class="line between"><span class="line">灵敏度范围<button type="button" class="iconhelp" data-action="rangeHelp" aria-label="灵敏度范围说明"><i data-icon="info"></i></button></span>
+                <label class="switch-label">自动范围<input id="auto" type="checkbox" role="switch" checked><span></span></label>
+              </div>
+              <div class="range">
+                <label class="control"><span>最低</span><input id="low" aria-label="灵敏度下限" type="number" min="0.001" max="100" inputmode="decimal" step="0.001"></label>
+                <span class="dash"></span>
+                <label class="control"><span>最高</span><input id="high" aria-label="灵敏度上限" type="number" min="0.001" max="100" inputmode="decimal" step="0.001"></label>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend>测试模式</legend>
+              <div class="modes">
+                <label><input type="radio" name="mode" value="quick"><span><i data-icon="bolt"></i>快速<small>3 分钟</small></span></label>
+                <label><input type="radio" name="mode" value="standard" checked><span><i data-icon="layers"></i>标准<small>10 分钟</small></span></label>
+                <label><input type="radio" name="mode" value="precision"><span><i data-icon="chart"></i>精密<small>18 分钟</small></span></label>
+              </div>
+              <p id="modeInfo" class="muted"></p>
+            </fieldset>
+            <p class="error" id="error" role="alert" hidden></p>
+            <button class="primary start" type="submit" id="start"><i data-icon="aim"></i>开始测试<i data-icon="arrow"></i></button>
+          </form>
+        </section>
+        <section class="panel projects">
+          <div class="heading"><h2><i data-icon="focus"></i>测试项目</h2><span class="muted">单项练习</span></div>
+          <div id="practiceList"></div>
+          <div class="calib-link">
+            <span><i data-icon="ruler"></i><span id="calibState">首次测试，建议先校准鼠标</span></span>
+            <button class="link" data-action="calib">鼠标校准<i data-icon="chevron"></i></button>
+          </div>
+        </section>
+      </div>
+    </section>
+    <section id="history" hidden></section>
+    <section id="report" hidden></section>
+    <footer><span><i data-icon="shield"></i>测试数据仅保存在本机</span><span class="version">SENSLAB &nbsp; / &nbsp; V2.0</span></footer>
+  </main>
+  <div id="arena" hidden>
+    <canvas id="rangeCanvas" tabindex="-1" aria-label="瞄准靶场"></canvas>
+    <div class="hud">
+      <div class="hud-top"><div><div id="stageText"></div><strong id="taskText"></strong></div>
+        <strong id="timerText"></strong>
+        <div><div id="groupsText"></div><strong id="scoreText"></strong></div>
+      </div>
+      <div class="progress"><div id="progressValue"></div></div>
+      <div id="count"></div>
+      <div class="hud-bottom"><span id="inputText"></span><span id="hint"></span><span><kbd>ESC</kbd> 暂停</span></div>
+    </div>
+  </div>
+  <dialog id="popup" aria-labelledby="modalTitle"></dialog>
+  <div role="status" id="toast" hidden></div>
+
+</body>
+</html>
