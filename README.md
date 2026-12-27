@@ -2,7 +2,7 @@
 
 同样一次甩枪，你更常停在目标前面，还是甩过头？SensLab 会隐藏当前灵敏度，让你用不同设置完成相同的瞄准任务，再用成绩比较哪几档更适合你。
 
-**[下载 Windows x64 版](https://github.com/5change/SensLab/releases/latest/download/SensLab.exe)**　·　[查看发布记录](https://github.com/5change/SensLab/releases)　·　[了解评分方法](docs/method.md)
+**[下载 Windows x64 版](https://github.com/5change/SensLab/releases/SensLab.exe)**　·　[查看发布记录](https://github.com/5change/SensLab/releases)　·　[了解评分方法](docs/method.md)
 
 支持 **无畏契约（VALORANT）、Counter-Strike 2（CS2）和 Apex 英雄**。中文界面，键鼠操作，单文件运行。测试在本机完成，无需注册。
 
